@@ -1,1 +1,2 @@
 Welcome to the QUANTAXIS wiki!
+QUANTAXIS致力于一个自动化的交易系统,通过快速策略测试,快速开发和交易部署,以及基于NODEJS的数据可视化来实现
