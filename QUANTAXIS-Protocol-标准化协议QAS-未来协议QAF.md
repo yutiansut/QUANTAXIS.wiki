@@ -2,6 +2,10 @@ QUANTAXIS-Protocol
 标准化协议QAS/未来协议QAF
 ------
 
+- 当前版本:0.0.2
+- 协议最后修改日期:2017-04-05
+- 项目版本:QUANTAXIS 0.3.8-dev-gamma(deal)
+
 <!-- TOC -->
 
 - [简介 Intro](#简介-intro)
@@ -24,7 +28,8 @@ QUANTAXIS-Protocol
 - [QAStandard-20x 市场](#qastandard-20x-市场)
     - [QAStandard-201 交易](#qastandard-201-交易)
         - [QAS-201-1 交易日](#qas-201-1-交易日)
-        - [QAS-201-2 交易量](#qas-201-2-交易量)
+        - [QAS-201-2 交易列表](#qas-201-2-交易列表)
+        - [QAS-201-3 交易量](#qas-201-3-交易量)
     - [QAStandard-202 撮合机制](#qastandard-202-撮合机制)
 - [QAStandard-30x 用户](#qastandard-30x-用户)
     - [QAStandard-301 账户状态](#qastandard-301-账户状态)
@@ -34,11 +39,13 @@ QUANTAXIS-Protocol
     - [QAStandard-401 状态码](#qastandard-401-状态码)
 - [QAStandard-50x API](#qastandard-50x-api)
     - [QAStandard-501 内部API](#qastandard-501-内部api)
+        - [QAS_501_0 总规则](#qas_501_0-总规则)
         - [QAS-501-1 Fetch](#qas-501-1-fetch)
         - [QAS-501-2 Market](#qas-501-2-market)
         - [QAS-501-3 Account](#qas-501-3-account)
         - [QAS-501-4 Databases](#qas-501-4-databases)
     - [QAStandard-502 Http API/RESTFul](#qastandard-502-http-apirestful)
+- [QAStandard-60x Util](#qastandard-60x-util)
 
 <!-- /TOC -->
 ## 简介 Intro
@@ -92,10 +99,10 @@ SOFTWARE.
 QAS-10x需要遵循[QAS-501-4](#qas-501-4-databases)规范
 ### QAStandard-101 行情数据
 #### QAS-101-1 Stock
-- Client: QUANTAXIS
-- DataBase: Stock
-- Collections: day,min
-- BasicalName: varietyName,dateTime,open,high,low,close,volume 
+
+- DataBase: quantaxis
+- Collections: stock_day,stock_min
+- BasicalName: code,name,timestamp,open,high,low,close,volume 
 - AdvanceName: 
 
 **Basical**指的是存入数据库/更新数据时必须要有的字段
@@ -103,10 +110,10 @@ QAS-10x需要遵循[QAS-501-4](#qas-501-4-databases)规范
 **Advance**指的是存入数据库/更新数据时定制的字段,非必须
 
 #### QAS-101-2 Future
-- Client: QUANTAXIS
-- DataBase: Future
-- Collections: day,min,ms
-- BasicalName: varietyName,dateTime,open,high,low,close,volume
+
+- DataBase: quantaxis
+- Collections: future_day,future_min,future_ms
+- BasicalName: code,name,open,high,low,close,volume
 - AdvanceName: 
 
 **Basical**指的是存入数据库/更新数据时必须要有的字段
@@ -114,10 +121,10 @@ QAS-10x需要遵循[QAS-501-4](#qas-501-4-databases)规范
 **Advance**指的是存入数据库/更新数据时定制的字段,非必须
 
 #### QAS-101-3 Options
-- Client: QUANTAXIS
-- DataBase: Options
-- Collections: day,min,ms
-- BasicalName: varietyName,dateTime,open,high,low,close,volume 
+
+- DataBase: quantaxis
+- Collections: options_day,options_min,options_ms
+- BasicalName: code,name,open,high,low,close,volume 
 - AdvanceName: 
 
 **Basical**指的是存入数据库/更新数据时必须要有的字段
@@ -125,9 +132,9 @@ QAS-10x需要遵循[QAS-501-4](#qas-501-4-databases)规范
 **Advance**指的是存入数据库/更新数据时定制的字段,非必须
 
 #### QAS-101-4 Indicator
-- Client: QUANTAXIS
-- DataBase: Indicator
-- Collections: day,min,ms
+
+- DataBase: quantaxis
+- Collections: indicator_day,indicator_min,indicator_ms
 - BasicalName:
 - AdvanceName:
 
@@ -138,16 +145,16 @@ ADTM动态买卖气指标,ATR真实波幅,BBI多空指数,BBIBOLL多空布林线
 ```
 ### QAStandard-102 文本信息数据
 #### QAS-102-1 舆情
-- Client: QUANTAXIS
-- DataBase: Info
-- Collections: news/opinion
+
+- DataBase: quantaxis
+- Collections: news
 - BasicalName: title,datetime,content,author,reference
 - AdvanceName: comments,likeNum
 
 #### QAS-102-2 财务
-- Client: QUANTAXIS
-- DataBase: Financial
-- Collections: info,balance,profit,cash
+
+- DataBase: quantaxis
+- Collections: finance_info,finance_balance,finance_profit,finance_cash
 
 
 ### QAStandard-103 爬虫
@@ -162,17 +169,18 @@ QAS103主要规范了爬虫的命名标准，UserAgent设置，cookie，session�
 分市场的交易日存储,属于行情序列,但是是分片数据[不遵循QAS101]
 按时间序列存储当日交易的所有股票,期货名称
 
-- Client: QUANTAXIS
-- DataBase: Days
-- Collections: days
-- BasicalName: varietyName,datetime,exchange
 
-```python
-coll=pymongo.MongoClient().Days.days
-coll.find({"varietyName":self.varietyName,"datetime":self.datetime}).count()
-```
+- DataBase: quantaxis
+- Collections: trade_date
+- BasicalName: date,datestamp,exchangeName
 
-#### QAS-201-2 交易量
+
+#### QAS-201-2 交易列表
+- DataBase: quantaxis
+- Collections: stock_list
+- BasicalName: date,datestamp,stock[code,name]
+
+#### QAS-201-3 交易量
 交易量从[QAS-101](#qastandard-101-行情数据)的数据格式规范中获取,此处的规范主要针对撮合机制,当策略的请求交易量大于当日真实成交量的1/8,则判断无法成交.
 ### QAStandard-202 撮合机制
 简单的行情判断机制是报价在[low,high]区间内,同时bid_amount小于真实交易量的1/8
@@ -188,28 +196,37 @@ coll.find({"varietyName":self.varietyName,"datetime":self.datetime}).count()
 
 ## QAStandard-50x API
 ### QAStandard-501 内部API
+#### QAS_501_0 总规则
+QA_(n.)_(verb)
+n. 名词,一般是小类的名字
+verb 动词，一般是这个小类的动作
+
+```
+QA_Spider_start
+QA_Strategy_import
+QA_util_log_info
+```
+
 #### QAS-501-1 Fetch
 QAS501-1主要规定了数据获取的打包规范,遵循此规范,可以进行API二次打包
+
 ```python
-get_stock_day
-get_stock_min
-get_stock_tick
-get_stock_info
-get_stock_indicator
-get_future_day
-get_future_min
-get_future_tick
-get_future_info
-get_options_day
-get_options_min
-get_options_tick
-get_options_info
+QA_fetch_get_stock_day
+QA_fetch_get_stock_min
+QA_fetch_get_stock_tick
+QA_fetch_get_stock_info
+QA_fetch_get_stock_indicator
+QA_fetch_get_future_day
+QA_fetch_et_future_min
+QA_fetch_get_future_tick
+QA_fetch_get_future_info
+QA_fetch_get_options_day
+QA_fetch_get_options_min
+QA_fetch_get_options_tick
+QA_fetch_get_options_info
 
 
-save_stock
-save_future
-save_options
-save_all
+
 
 ```
 
@@ -222,11 +239,15 @@ QAS-501-2 主要规定了市场交易的调用接口规范，包括数据返回�
 #### QAS-501-4 Databases
 QAS-501-4 主要规定了数据库存储和调用时的命名规范,采用驼峰法则去定义
 常见的Name定义
-- varietyName
-- datetime(timestamp)
+- code
+- name
 - open(double)
 - high(double)
 - low(double)
 - close(double)
 - volume(double)
+
+
 ### QAStandard-502 Http API/RESTFul
+
+## QAStandard-60x Util
