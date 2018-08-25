@@ -1,1 +1,3 @@
-this is quantaxis wiki
+QUANTAXIS wiki
+
+欢迎在这里添加和分享你的想法和量化的知识
