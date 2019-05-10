@@ -1,301 +1,424 @@
 # QUANTAXIS 量化金融策略框架
-  
-QUANTAXIS量化工具箱,实现了股票和期货市场的全品种回测.通过分布式爬虫进行数据抓取,构建了响应式的数据清洗和行情推送引擎.搭建了支持多语言的开放式回测框架.并构建了交互可视化的客户端和网站.
 
-> 0.3.8 版本将对于一体化和模块化流程进行进一步的优化
+> 2019-04-26 update: 重大更新即将上线/ OMS/RMS/多场景无缝切换/CEP即将上线
 
-![version](https://img.shields.io/badge/Version-%200.3.8dev/fetch-orange.svg)
+-------------------------------------------------------------
+
+Quantitative Financial FrameWork
+
+从数据爬取-清洗存储-分析回测-可视化-交易复盘的本地一站式解决方案
+
+![logo](http://pic.yutiansut.com/QUANTAXIS_LOGO_LAST_small.jpg)
+
+
+
+![pypidownloads](https://img.shields.io/pypi/dm/quantaxis.svg)
+![pypidownloads](https://img.shields.io/pypi/dw/quantaxis.svg)
+[![Backers on Open Collective](https://opencollective.com/QUANTAXIS/backers/badge.svg)](#backers) [![Sponsors on Open Collective](https://opencollective.com/QUANTAXIS/sponsors/badge.svg)](#sponsors) 
+
+[![Github workers](https://img.shields.io/github/watchers/quantaxis/quantaxis.svg?style=social&label=Watchers&)](https://github.com/quantaxis/quantaxis/watchers)
+[![GitHub stars](https://img.shields.io/github/stars/quantaxis/quantaxis.svg?style=social&label=Star&)](https://github.com/quantaxis/quantaxis/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/quantaxis/quantaxis.svg?style=social&label=Fork&)](https://github.com/quantaxis/quantaxis/fork)
+
+[点击右上角Star和Watch来跟踪项目进展! 点击Fork来创建属于你的QUANTAXIS!]
+
+
+## 祝贺 QUANTAXIS 入选 [GITEE 最有价值开源项目 GVP](https://gitee.com/gvp)
+![gvp](http://pic.yutiansut.com/gvp.jpg)
+
+
+
+![main_1](http://pic.yutiansut.com/Main_1.gif)
+![presentbyyutiansut](http://pic.yutiansut.com/yutiansut-logo.png)
+
+
+
+![version](https://img.shields.io/pypi/v/quantaxis.svg)
+![build](https://travis-ci.org/QUANTAXIS/QUANTAXIS.svg?branch=master)
+[![Codefresh build status]( https://g.codefresh.io/api/badges/pipeline/quantaxis/QUANTAXIS%2FQUANTAXIS%2FQUANTAXIS?branch=master&key=eyJhbGciOiJIUzI1NiJ9.NWEzMGMwNzE4NTk5YzAwMDAxNWEzOGQ3.INF0oVNGLK79Ql3f10Vs9_CJfwsfq1FYjCbbOKJzBe8&type=cf-1)]( https://g.codefresh.io/pipelines/QUANTAXIS/builds?repoOwner=QUANTAXIS&repoName=QUANTAXIS&serviceName=QUANTAXIS%2FQUANTAXIS&filter=trigger:build~Build;branch:master;pipeline:5c3ade3fc67fe4e3328c9da1~QUANTAXIS)
+[![BCH compliance](https://bettercodehub.com/edge/badge/QUANTAXIS/QUANTAXIS?branch=master)](https://bettercodehub.com/)
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/d8504e4af33747bb8117579212425af9)](https://www.codacy.com/app/yutiansut/QUANTAXIS?utm_source=github.com&utm_medium=referral&utm_content=yutiansut/QUANTAXIS&utm_campaign=badger)
+[![StackShare](https://img.shields.io/badge/tech-stack-0690fa.svg?style=flat)](https://stackshare.io/yutiansut/quantaxis)
+![QAS](https://img.shields.io/badge/QAS-%200.0.8-brown.svg)
+![python](https://img.shields.io/badge/python-%203.7/3.6-darkgrey.svg)
+![Npm](https://img.shields.io/badge/Npm-%200.4.0-yellow.svg)
 ![author](https://img.shields.io/badge/Powered%20by-%20%20yutiansut-red.svg)
 ![license](https://img.shields.io/badge/License-%20MIT-brightgreen.svg)
-![QQ group](https://img.shields.io/badge/QQGroup-%20563280067-yellow.svg)
-![WebSite](https://img.shields.io/badge/Website-%20www.yutiansut.com-brown.svg)
-![QQ](https://img.shields.io/badge/AutherQQ-%20279336410-blue.svg)
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FQUANTAXIS%2FQUANTAXIS.svg?type=shield)](https://app.fossa.io/projects/git%2Bgithub.com%2FQUANTAXIS%2FQUANTAXIS?ref=badge_shield)
+[![Waffle.io - Issues in progress](https://badge.waffle.io/yutiansut/QUANTAXIS.png?label=in%20progress&title=In%20Progress)](http://waffle.io/yutiansut/QUANTAXIS)
+[![Reviewed by Hound](https://img.shields.io/badge/Reviewed_by-Hound-8E64B0.svg)](https://houndci.com)
 
-## 写在前面 | Written Before
+## Contributors
 
-考虑到这样的一个业务情景,一个机构的策略团队一般由CS+Finance组成,Finance的同学们非常擅长数据分析,策略等,但却不是很了解代码的底层架构,代码风格和标准都各有差异.而CS出身的同学们虽然对于代码和框架了如指掌,但却对枯燥空洞的金融理论一脸懵逼.而目前国内对于量化的服务支持并不能解决这个常见的场景痛点,要么是针对金融的同学的易于操作的分析系统,但对于IT而言缺少可定制化的部分;要么是针对IT的底层数据和交易接口,而对于金融的同学想从底层接口封装出来一套能用的有效率的框架简直难如登天.
-
-QUNATAXIS致力于解决这一场景痛点,我们通过建立一个前后端分离的,基于RESTful的局域网内的标准化框架来解决这一问题.同时我们希望我们的框架是高扩展和易于接入的,以方便各个公司的各个策略团队的个性化需求(这个是最关键的,基本上每个公司都会有自己的数据,自己的交易接口,自己的特定功能目标),所以我们希望构建的是一个标准化的,高扩展性的,易于部署的脚手架,而不是一个完整的难以定制的解决方案.
-
-QUANTAXIS的前后端完全分离,高度拆分,各个组件依赖RESTful标准的URI来进行通信,这也给了我们开放式框架的无限可能,完全可以实现Matlab,r,python,JavaScript,C,C++,rust等各个用户的和谐共处,而不是增加大家学习成本的去学习一门共用语言.同时,只要一个公网IP和服务器,你也可以超越局域网的限制,实现异地的团队的需求.
+This project exists thanks to all the people who contribute. [[Contribute](https://github.com/QUANTAXIS/QUANTAXIS/graphs/contributors)].
+<a href="https://github.com/QUANTAXIS/QUANTAXIS/graphs/contributors"><img src="https://opencollective.com/QUANTAXIS/contributors.svg?width=890&button=false" /></a>
 
 
-![QUANTAXIS LOGO](http://i1.piimg.com/1949/62c510db7915837a.png)
+> 欢迎加群讨论: 563280067 [群链接](https://jq.qq.com/?_wv=1027&k=4CEKGzn) 
+
+> QUANTAXIS 开发群: 773602202 (如果想要贡献代码 请加这个群 需要备注你的GITHUB ID)
+
+> 欢迎关注公众号: ![公众号](http://pic.yutiansut.com/qrcode_for_gh_bbb47e0550f7_258%20%281%29.jpg)
+
+> 许多问题 可以在 [GITHUB ISSUE](https://github.com/QUANTAXIS/QUANTAXIS/issues)中找到, 你可以提出新的issue
+
+QUANTAXIS量化金融策略框架,是一个面向中小型策略团队的量化分析解决方案. 我们通过高度解耦的模块化以及标准化协议,可以快速的实现面向场景的定制化解决方案.QUANTAXIS是一个渐进式的开放式框架,你可以根据自己的需要,引入自己的数据,分析方案,可视化过程等,也可以通过RESTful接口,快速实现多人局域网/广域网内的协作.
+
+==========================================
+
+## 视频录播(2019-03-23)
+
+QUANTAXIS 2019 支持多市场的面向场景解决方案
+![](http://pic.yutiansut.com/QAFINANCIAL2019.jpg)
+[在哔哩哔哩观看录播](https://www.bilibili.com/video/av47284727/)
+
+==========================================
+
+## 关联项目:
+
+技术栈: python/nodejs/vue/mongodb/rabbitmq
+
+- [QUANTAXIS](https://github.com/QUANTAXIS/QUANTAXIS) QUANTAXIS的核心部分
+- [QUANTAXIS_MONITOR_GUI](https://github.com/QUANTAXIS/QUANTAXIS_Monitor_GUI) 基于QT的python监控
+- [QUANTAXIS_WEBSERVER](https://github.com/QUANTAXIS/QUANTAXIS_WEBSERVER) 基于tornado的web api/ websocket
+- [QUANTAXIS_RUN](https://github.com/QUANTAXIS/quantaxis_run) 基于rabbitmq/celery的分布式任务部署
+- [QUANTAXIS_PUBSUB](https://github.com/QUANTAXIS/QAPUBSUB) 基于RABBITMQ的消息分发订阅
+- (目前废弃)[QUANTAXIS_DESKTOP](https://github.com/QUANTAXIS/QADESKTOP) 基于VUE.js/ ELECTRON的 桌面终端
+- [QUANTAXIS QADESKPRO](https://github.com/yutiansut/qadeskpro) 新版本客户端网页(部分开源)
+- [portable_QA](https://github.com/QUANTAXIS/portable_QA) 一个独立的python环境,免配置
+- [QUANTAXIS_ATBROKER](https://github.com/QUANTAXIS/QA_AtBroker) 基于海风at的接口封装
+- [QUANTAXIS_CRAWLY](https://github.com/QUANTAXIS/QUANTAXIS_CRAWLY) 爬虫部分
+- [QUANTAXIS_REALTIME_RESOLUTION](https://github.com/yutiansut/QUANTAXIS_REALTIME_RESOLUTION) 实时交易/部署解决方案(未开源)
+- [QUANTAXIS UNICORN](https://github.com/yutiansut/quantaxis_unicorn) QUANTAXIS 策略托管, 交易监控解决方案(未开源)
+
+
+![qa2018](http://pic.yutiansut.com/qa2018.png)
+![qaresolution](http://pic.yutiansut.com/QARESOLUTION.png)
+
+==========================================
 
 <!-- TOC -->
 
 - [QUANTAXIS 量化金融策略框架](#quantaxis-量化金融策略框架)
-    - [写在前面 | Written Before](#写在前面--written-before)
-    - [概览|Intro](#概览intro)
-    - [部署| How To Setup](#部署-how-to-setup)
-        - [环境](#环境)
-        - [​部署](#​部署)
-        - [适用场景](#适用场景)
-        - [注意](#注意)
-    - [逻辑框架|Logic](#逻辑框架logic)
-    - [协议| Protocol](#协议-protocol)
-    - [组件|Component](#组件component)
-        - [Backend/  & Data/](#backend---data)
-        - [Storage/](#storage)
-        - [Client/ & web/](#client--web)
-        - [Analysis/  & Strategy/](#analysis---strategy)
-    - [版本历史|History](#版本历史history)
+    - [1. 功能](#1-功能)
+        - [1.1 行情服务](#11-行情服务)
+            - [1.1.1 股票/期货/期权/美股/外汇/宏观的历史/实时行情(日线/分钟线/tick/实时五档)服务](#111-股票期货期权美股外汇宏观的历史实时行情日线分钟线tick实时五档服务)
+            - [1.1.2 财务/基本面/宏观数据](#112-财务基本面宏观数据)
+            - [1.1.3 自定义数据源的数据](#113-自定义数据源的数据)
+        - [1.2 数据运维服务](#12-数据运维服务)
+        - [1.3 分析服务](#13-分析服务)
+            - [1.3.1 专门为A股股票数据适配的数据结构](#131-专门为a股股票数据适配的数据结构)
+            - [1.3.2 精心为A股指标计算适配的指标类](#132-精心为a股指标计算适配的指标类)
+        - [1.4 可扩展事件驱动框架](#14-可扩展事件驱动框架)
+        - [1.5 回测服务](#15-回测服务)
+            - [1.5.1 股票/日内t0/ 的日线/分钟线级别回测](#151-股票日内t0-的日线分钟线级别回测)
+        - [1.6 实盘](#16-实盘)
+            - [1.6.1 股票/实盘易 QAShiPaneBroker](#161-股票-实盘易--qashipanebroker)
+            - [1.6.2 股票/TTS    QATTSBroker](#162-股票-tts----qattsbroker)
+            - [1.6.3 期货/Open-trade-gateway QAOTGBROKER](#163-期货--qaotgbroker)
+            - [1.6.4 期货/海风AT  QA_ATBroker](#164-期货--海风at封装-qaatbroker)
+            - [1.6.5 期货/VNPY   QAVNPYBroker](#165-期货-vnpy-qavnpybroker)
+        - [1.7 网站HTTP服务](#17-网站http服务)
+            - [1.7.1 网站后台标准化接口](#171-网站后台标准化接口)
+    - [2. 文档](#2-文档)
+    - [3. 安装和部署](#3-安装和部署)
+        - [3.0 安装说明](#30-安装说明)
+        - [3.1 小白式上手](#31-小白式上手)
+        - [3.2 部署式安装](#32-部署式安装)
+        - [3.3  本地代码 开发式安装](#33--本地代码-开发式安装)
+        - [3.4 代码提交式安装](#34-代码提交式安装)
+    - [4. 更新](#4-更新)
+    - [5. Docker](#5-docker)
+    - [6. 使用说明](#6-使用说明)
+    - [7. Jupyter示例](#7-jupyter示例)
+    - [8. 开发计划](#8-开发计划)
+    - [9. 常见问题FAQ](#9-常见问题faq)
+    - [10. 项目捐赠](#10-项目捐赠)
+    - [11. 回测Webkit插件概览](#11-回测webkit插件概览)
+    - [12. QUANTAXIS 标准化协议和未来协议](#12-quantaxis-标准化协议和未来协议)
+    - [13. 电脑配置推荐](#13-电脑配置推荐)
+    - [License](#license)
 
 <!-- /TOC -->
 
-## 概览|Intro
 
-| 测试系统               | 语言环境                                 | 实现功能            |
-| :----------------- | :----------------------------------- | :-------------- |
-| Ubuntu 16.04 AMD64 | Python 2.7.6,2.7.11; 3.5,3.6         | 股票/期货回测         |
-| Windows 10         | Matlab 2016a                         | 可视化界面           |
-|                    | R 3.3                                | 全平台（W/L/M)客户端   |
-| Mac 平台未测试          | Nodejs 7.7.1 npm4.3.0                | 定制化爬虫           |
-|                    | Vue 2.0                              | 纯本地框架 免去策略保密等问题 |
-|                    | MongoDB 3.2 / MySQL 5.7 /Redis 3.0.6 |                 |
+##  1. 功能
+======
 
-| Test System        | Language Environment                 | Functions                   |
-| :----------------- | :----------------------------------- | :-------------------------- |
-| Ubuntu 16.04 AMD64 | Python 2.7.6,2.7.11; 3.5,3.6         | CN Stock/Future Backtest    |
-| Windows 10         | Matlab 2016a                         | Visualization               |
-|                    | R 3.3                                | Win/Linux/Mac Client        |
-| Mac      unknown   | Nodejs 7.7.1 npm4.3.0                | Crawler                     |
-|                    | Vue 2.0                              | Local Framework with Safety |
-|                    | MongoDB 3.2 / MySQL 5.7 /Redis 3.0.6 |                             |
+![](http://pic.yutiansut.com/QUANTAXIS.png)
 
-========
+已经实现：
 
-## 部署| How To Setup
+### 1.1 行情服务
 
-### 环境
+#### 1.1.1 股票/期货/期权/美股/外汇/宏观的历史/实时行情(日线/分钟线/tick/实时五档)服务
 
-  - Python(2.7/3.6)  (necessary)
-  - Nodejs  (necessary)
-  - MongoDB (necessary)
-  - Matlab (optional)
-  - R(optional)
-  - MySQL(optional)
-  - Redis(optional)
-  - Wind 万德数据库  财经学子版/大奖章免费版/机构版(optional)
+参见 [QUANTAXIS的数据获取指南](Documents/DataFetch.md)
 
-  ```
-  [python]: https://www.python.org/downloads/	"Python"
+#### 1.1.2 财务/基本面/宏观数据
 
-  [nodejs]: https://nodejs.org/en/download/	"NodeJS"    
+参见 [QUANTAXIS财务指标](Documents/financial_means.md)
 
-  [MongoDB]: https://www.mongodb.com/download-center   "MongoDB"
+#### 1.1.3 自定义数据源的数据
 
-  [Wind DataBases]  (非必须)
+参见 [QUANTAXIS WEB 爬虫](Documents/crawler.md)
 
-  - 大奖章版本 免费 注册可用  日线数据质量较好 其他基本不稳定
+### 1.2 数据运维服务
 
-  - 财经学子版 需要学生证认证 申请地址(http://xz.wind.com.cn/university/home/index.html)
-
-  - 机构版  
-
-  ```
-
-### ​部署
-
-  ```
-  git clone https://github.com/yutiansut/quantaxis
-  cd quantaxis
-  npm run quantaxis
-  ```
-  ![一键启动](http://i2.muimg.com/567571/e897132507ad736a.png)
-  
-  ===  以下步骤是为了启动后台,如果你不需要这些功能,可以不安装
-  
-  ===  根据你的网络速度不同,安装需要一定的时间
-  ```
-  一键安装
-  npm run install
-  一键启动所有服务:
-  npm run all
- 
-  安装后台
-  npm run install-backend
-  安装web
-  npm run install-web
-  安装client
-  npm run install-client
-  
-
-  一键启动web+后台
-  npm run Xweb
-
-  一键启动Client+后台
-  npm run Xclient
-  
-  只启动backend (后台)
-  npm run backend
-
-  只启动前端web
-  npm run website
-
-  只启动客户端Client
-  npm run client
-  ```
-
-  ```
-  (后台的作用主要是为了给回测提供API,同时给两个前端提供调用,如果只需要爬虫等,也不需要启动)
-  [新建一个命令行窗口](启动后台)[确保localhost:3000端口是空着的]
-  cd backend | npm start
-  (如果不需要网站,下面的步骤可以省略)
-  [再新建一个命令行窗口](启动前端网站的后台)[确保localhost:8080端口是空着的]
-  cd web | npm run dev
-  (如果不需要启动客户端,下面的步骤可以省略)
-  [再新建一个命令行窗口](启动客户端的后台)[确保localhost:9080端口是空着的]
-  cd client | npm run dev
-  ```
-### 适用场景
-
-QUANTAXIS推荐在局域网内或者单机使用,适用于中小型团队的回测情景:服务器+N个客户端,客户端--AJAX请求--服务器
-
-![适用场景](http://i2.buimg.com/567571/e2e7b31b1f9a4307.png)
-
-### 注意
-
-  1. windows用户还面临MongoDB的注册服务问题,百度即可
-  2. Mysql在Matlab回测时会用到,到QUANTAXIS 3.9版本 会增加Matlab-MongoDB支持
-  3. 其他的问题 可以开issue
-
-## 逻辑框架|Logic
-
-Python作为胶水语言,贯穿项目的始终.Nodejs作为后台语言,为所有语言提供Api,并作为一个任务中转
-
-(*)Python-Celery 作为任务调度+redis
-
-Nodejs-Express作为后端部分,提供api分发和部分的爬虫
-
-Nodejs-Vue 作为前端,提供前端和客户端框架
-
-Matlab 作为一个回测中心,提供快速的原型实现
-
-R语言作为数据分析的选项,并不是一定使用
-
-1. 爬虫部分 采用python的Scrapy+Phantomjs+selenium构架,使用redis(coookies/cache)+Mongodb(data)架构
-
-2. 数据清洗部分 python+matlab
-
-3. 数据库 主数据库Mysql  爬虫数据库 Mongodb  性能数据库  redis
-
-4. 数据可视化  nodejs+vue.js+d3.js
-
-5. 统计学部分  增加传统金融的统计学函数,以及机器学习部分的函数
-
-## 协议| Protocol
-QUANTAXIS 在0.3.8-dev-fetch 分支内引入了标准化协议QAS,未来协议QAF
-详细参见 [QUANTAXIS-Protocol](https://github.com/yutiansut/QUANTAXIS/blob/0.3.8-dev-fetch/docs/readme.md)
-
-## 组件|Component
-
-### Backend/  & Data/
-![前后端分离](http://i1.piimg.com/567571/41fa8b9c16122bfd.png)
-QASpider 部署在linux服务器上,负责数据的爬取,包括且不限于股票日线/tick/公司信息/分析师推荐/各大财经网站信息/微信公众号信息
-爬取的数据在服务器的Mongodb上,通过QUANTAXIS Storage转入 MYSQL
-```
-localhost:3000/stock
-### /stock/history/all?code=xxx&feq=xxx
-### /stock/history/time?code=xxx&start=(yyyy-mm-dd)&end=(yyyy-mm-dd)
-### /stock/index/
-### /stock/live?code=xxx
-### /stock/quota/lhb?
-### /stock/quota/lhb?
-
-localhost:3000/backtest
-### /ts?bidCode=000001&bidTime=2001-01-04&bidPrice=4.08
-返回Success  则成交 返回failed 则不成交
-一定要给报价
-```
-![回测框架](http://i1.piimg.com/567571/151a21b61f4d6d63.png)
-```
-localhost:3000/users
-### /signup?username=xxx&password=xxx
-### /login?username=xxx&password=xxx
-
-localhost:3000/apis 
-### /queryContentbyName
-### /queryTitlebyName
-### /queryContentbyTitle
-```
-### Storage/
-负责  管理redis,Mongodb与MySQL的同步
-      策略代码的回测API
-      用户策略,文章等
-### Client/ & web/
-负责  数据可视化,提供交互式的策略展示
-负责 后端数据API打包
-![quantaxis client](http://p1.bpimg.com/567571/1faef074efcdf485.png)
-
-### Analysis/  & Strategy/
-负责  模拟交易(本地),(多语言)回测
-      网上平台的模拟交易API
+一键更新 参见[WINDOWS数据自动更新](config/windows_autojob_updatedata.md)
 
 
-python,matlab,r....等通过访问url来获取数据,也可以本地缓存
+### 1.3 分析服务
 
-```python
-#coding:utf-8
-import requests
+#### 1.3.1 专门为A股股票数据适配的数据结构
 
-code='600010'
-startdate='2015-06-02'
-enddate='2016-06-02'
-data=requests.get("http://localhost:3000/stock/history/time?code="+str(code)+"&start="+str(startdate)+"&end="+str(enddate))
-lists=data.json()
-print(lists[1])
-"""
-expected results
-PS C:\quantaxis\analysis\python> python .\example.py
-['2015-06-03', '6.650', '6.650', '6.500', '6.360', '5524387.00', '-0.150', '-2.26', '6.522', '6.752', '6.584', '6,709,222.70', '6,794,033.70', '6,807,961.80', '3.51']
-"""
-for item in lists:
-    print (item)
-    print (item[0])
-    """
-    expected results
+参见 [QUANTAXIS的数据结构](Documents/DataStruct.md)
 
-    ['2016-05-25', '2.840', '2.860', '2.830', '2.810', '425533.31', '0.000', '0.00', '2.866', '2.856', '2.920', '860,444.06', '873,558.26', '786,931.30', '0.27']
-    2016-05-25
-    ['2016-05-26', '2.810', '2.870', '2.870', '2.770', '794664.00', '0.050', '1.77', '2.856', '2.857', '2.910', '704,760.36', '886,065.95', '787,090.14', '0.50']
-    2016-05-26
-    ['2016-05-27', '2.850', '2.870', '2.850', '2.820', '522716.97', '-0.020', '-0.70', '2.848', '2.860', '2.901', '591,625.25', '879,393.86', '772,030.30', '0.33']
-    2016-05-27
-    ['2016-05-30', '2.810', '2.940', '2.850', '2.790', '1112251.75', '0.000', '0.00', '2.844', '2.859', '2.891', '674,735.42', '904,095.74', '801,551.60', '0.71']
-    2016-05-30
-    ['2016-05-31', '2.840', '3.080', '3.050', '2.830', '2854263.75', '0.200', '7.02', '2.890', '2.876', '2.889', '1,141,885.96', '1,042,361.24', '907,747.91', '1.81']
-    2016-05-31
-    ['2016-06-01', '3.010', '3.080', '3.000', '2.980', '2053142.25', '-0.050', '-1.64', '2.924', '2.895', '2.886', '1,467,407.74', '1,163,925.90', '978,492.32', '1.30']
-    2016-06-01
-    ['2016-06-02', '2.970', '3.020', '2.990', '2.940', '1135590.38', '0.000', '0.00', '2.948', '2.902', '2.882', '1,535,593.02', '1,120,176.69', '1,007,985.72', '0.72']
-    2016-06-02
-    """
+参见 [QUANTAXIS行情研究](Documents/analysis.md)
+
+#### 1.3.2 精心为A股指标计算适配的指标类
+
+参见 [QUANTAXIS指标系统](Documents/indicators.md)
+
+
+### 1.4 可扩展事件驱动框架
+
+参见 [QUANTAXIS事件框架](Documents/about_event.md)
+
+
+### 1.5 回测服务
+
+#### 1.5.1 股票/日内t0/ 的日线/分钟线级别回测
+
+参见 [QUANTAXIS的账户结构](Documents/account.md)
+
+参见 [QUANTAXIS 账户风险分析插件指南](Documents/risk.md)
+
+参见 [QUANTAXIS回测委托成交结算的说明](Documents/orderanddeal.md)
+
+参见 [QUANTAXIS回测分析](Documents/backtestanalysis.md)
+
+参见 [常见策略整理](Documents/strategy.md)
+
+参见 [简单策略回测详解](Documents/QUANTAXIS回测分析全过程讲解.md)
+
+参见 [T0交易的账户详解](Documents/TEST_ORDER_BACKTEST_T0.md)
+
+### 1.6 实盘
+
+#### 1.6.1 (股票) 实盘易  QAShipaneBroker
+
+
+实盘易插件 参见[实盘易](http://www.iguuu.com/e?x=18839)
+
+实盘易安装注意 参见[安装注意](shipane_install_memo.md)
+
+####  1.6.2 (股票) TTS    QATTSBroker
+
+具体参见[QATTSBroker](QUANTAXIX/QAMARKET/QATTSBroker.py)
+
+#### 1.6.3 (期货)  QAOtgBroker
+
+CTP 的websocket交易 :  simnow demo:  ws://www.yutiansut.com:7988
+
+关于websocket交易(可能存在一些不确定的bug 因此暂时不开放):
+
+- 目前仅提供demo/ 模拟盘接入
+- 具体需要私聊我 yutiansut@qq.com
+
+#### 1.6.4 (期货)  海风AT封装 QAAtBroker
+CTP 的海风broker魔改封装:  [QA_AtBroker](https://github.com/QUANTAXIS/QA_AtBroker)
+
+
+#### 1.6.5 (期货) VNPY QAVNPYBroker
+
+目前等VNPY 2.0的横空出世, 兼容py3.6/3.7后将进行对接
+
+
+
+### 1.7 网站HTTP服务(目前已经独立为 QUANTAXIS_WEBSERVICE)
+
+#### 1.7.1 网站后台标准化接口
+
+参见 [QUANTAXIS WEB API说明](Documents/backendapi.md)
+
+
+
+![](http://pic.yutiansut.com/framework.png)
+
+
+- [QUANTAXIS 2018开发计划表](job_list.md)
+
+
+##  2. 文档
+
+文档参见: [book](http://book.yutiansut.com)
+
+下载文档手册(实时更新)
+
+[PDF](https://www.gitbook.com/download/pdf/book/quantaxis/quantaxis) | [MOBI](https://www.gitbook.com/download/mobi/book/quantaxis/quantaxis) | [EPUB](https://www.gitbook.com/download/epub/book/quantaxis/quantaxis)
+
+##  3. 安装和部署
 
 ```
-回测的主要思想是--交易api给出是否成交的判断,其余逻辑在各自语言框架内执行
-```python
-trade=requests.get("http://localhost:3000/backtest/ts?bidCode=000001&bidTime=2001-01-04&bidPrice=4.08")
-if (trade.text == "success"):
-    # do something
-else :
-    # do another thing
+quantaxis 1.4.4 增加了cython编译加速过程, 如果需要cython的同学 使用:
+
+python setup_cython.py build_ext --inplace
+
+再继续 pip install -e .
+
+必须要注意的事情: 以上为可选项 并非强制!!
+
+
+cython 提速:
+
+1.4.3的Account.receive_simpledeal( 包括接受订单/更新账户) 为单次 1.88微秒
+1.4.4的Account.receive_simpledeal  为单次 570纳秒
 ```
 
-Strategy 部分是一些策略,有md文件,也有对应代码.策略才是最核心的东西
+### 3.0 安装说明
+参见 [安装说明](Documents/install.md)
+
+### 3.1 小白式上手
 
 
+参见 [小白上手教程WIN](Documents/install_for_new_to_coding.md)
 
-## 版本历史|History
+### 3.2 部署式安装
+
+
 ```
-1.0版本使用的主要是新浪网的数据。
-1.5版本是在了解了对象化编程OOP以后对于平台做的改进 
-2.0版本主要是对于数据源进行了更换，并重新写了数据库连接和调用函数。从2.0起，quantaxis使用wind服务商提供的量化交易数据并选择mysql作为数据存储方式。 
-2.5版本则主要增加了交易内核 QUANTCORE 1.0 QC1.0还是一个静态的交易系统，成交的判断方式是以策略报价和历史成交价区间的比较进行判定。 
-3.0版本将matlab的及时数据以json格式保存到状态空间或者mysql中，使用ajax技术对于mysql数据进行抽取，使用dc.js等可视化javascript将数据展示在页面上，形成交互式的数据可视化方案 
-3.2 模块化编程 将class重新改包，定义功能化模块，方便调用并增加生命周期
-3.5 重构版本 重新定义前后端以及数据块逻辑.
-3.6 重构版本 关于SPIDER和VIUSALIZATION的重大更改,去除DATACENTER模块
-3.7 合并版本 同时增加期货部分(目前只支持国内期货市场),加入R语言支持
-0.3.8 alpha  切换成小版本 大版本号废弃,重写data逻辑
+pip install quantaxis -U
 ```
+### 3.3  本地代码 开发式安装
+
+本地安装
+```
+git clone https://github.com/quantaxis/quantaxis --depth 1
+
+cd quantaxis
+
+pip install -e .
+```
+### 3.4 代码提交式安装
+
+代码提交式安装 代码提交参见  [代码提交](https://github.com/QUANTAXIS/QUANTAXIS/blob/master/Documents/about_pr.md)
+
+- fork QUANTAXIS 到你的github账户
+
+```
+git clone https://github.com/你的账户名/quantaxis
+```
+
+##  4. 更新
+参见 [更新说明](Documents/update.md)
+
+##  5. Docker
+参见 [Docker](Documents/docker.md)
+##  6. 使用说明
+参见 
+
+
+* [QUANTAXIS的使用示例](https://github.com/quantaxis/QADemo)
+
+
+##  7. Jupyter示例
+参见 [Jupyter示例](jupyterexample)
+
+
+##  8. 开发计划
+参见 [开发计划](job_list.md)
+
+##  9. 常见问题FAQ
+
+参见 [FAQ](Documents/FAQ.md)
+
+##  10. 项目捐赠
+
+写代码不易...请作者喝杯咖啡呗?
+
+
+![](http://pic.yutiansut.com/alipay.png)
+
+(PS: 支付的时候 请带上你的名字/昵称呀 会维护一个赞助列表~ )
+
+[捐赠列表](CONTRIBUTING.md)
+
+
+
+##  11. QUANTAXIS 桌面级产品(全平台 WIN/MAC/LINUX)
+
+
+参见 [QUANTAXIS/QADESKTOP](https://github.com/quantaxis/qadesktop)
+
+![](http://pic.yutiansut.com/qad1.png)
+![](http://pic.yutiansut.com/qad2.png)
+![](http://pic.yutiansut.com/qad3.png)
+![](http://pic.yutiansut.com/qad4.png)
+![](http://pic.yutiansut.com/qad5.png)
+![](http://pic.yutiansut.com/qad6.png)
+![](http://pic.yutiansut.com/qad8.png)
+
+模拟实盘多账户管理
+
+![](http://pic.yutiansut.com/QQ%E6%88%AA%E5%9B%BE20190311015440.png)
+![](http://pic.yutiansut.com/QQ%E6%88%AA%E5%9B%BE20190311015451.png)
+![](http://pic.yutiansut.com/QQ%E6%88%AA%E5%9B%BE20190311015550.png)
+![](http://pic.yutiansut.com/QQ%E6%88%AA%E5%9B%BE20190311015537.png)
+
+手工定制版本 LAB
+
+![](http://pic.yutiansut.com/QADESK_LAB.png)
+
+##  12. QUANTAXIS 标准化协议和未来协议
+
+
+QUANTAXIS-Stardand-Protocol 版本号0.0.8
+
+详情参见  [QUANATXISProtocol](Documents/readme.md)
+
+
+##  13. 电脑配置推荐
+
+推荐配置:
+6代以上CPU+ 16/32GB DDR3/DDR4内存+ 256GB以上SSD硬盘
+
+最低配置:
+支持X64位的CPU
+
+因为在存储本地数据的时候,需要存储超过2GB的本地数据,而32位的MONGODB最高只支持2GB左右的数据存储,因此最少需要一个X64位的CPU
+
+如果SSD资源够用,尽量将数据存储在SSD中,增加```wiretiger```写盘的速度
+
+如果是阿里云/腾讯云的服务器,请在最初的时候 选择64位的操作系统
+
+
+
+
+
+## Backers
+
+Thank you to all our backers! 🙏 [[Become a backer](https://opencollective.com/QUANTAXIS#backer)]
+
+<a href="https://opencollective.com/QUANTAXIS#backers" target="_blank"><img src="https://opencollective.com/QUANTAXIS/backers.svg?width=890"></a>
+
+
+## Sponsors
+
+Support this project by becoming a sponsor. Your logo will show up here with a link to your website. [[Become a sponsor](https://opencollective.com/QUANTAXIS#sponsor)]
+
+<a href="https://opencollective.com/QUANTAXIS/sponsor/0/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/0/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/1/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/1/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/2/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/2/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/3/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/3/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/4/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/4/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/5/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/5/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/6/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/6/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/7/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/7/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/8/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/8/avatar.svg"></a>
+<a href="https://opencollective.com/QUANTAXIS/sponsor/9/website" target="_blank"><img src="https://opencollective.com/QUANTAXIS/sponsor/9/avatar.svg"></a>
+
+
+
+## License
+[![FOSSA Status](https://app.fossa.io/api/projects/git%2Bgithub.com%2FQUANTAXIS%2FQUANTAXIS.svg?type=large)](https://app.fossa.io/projects/git%2Bgithub.com%2FQUANTAXIS%2FQUANTAXIS?ref=badge_large) [![Join the chat at https://gitter.im/QUANTAXIS_tauruswang/Lobby](https://badges.gitter.im/QUANTAXIS_tauruswang/Lobby.svg)](https://gitter.im/QUANTAXIS_tauruswang/Lobby?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
